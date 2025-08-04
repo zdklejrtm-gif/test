@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# 1. 이전 도메인(dreambuild.co.kr) → 드림빌드성수.com (Punycode) 리디렉션
+RewriteCond %{HTTP_HOST} ^www\.dreambuild\.co\.kr$ [NC]
+RewriteRule ^(.*)$ https://xn--hy1ba758arsf57dvrb.com/$1 [L,R=301]
+
+# 2. 드림빌드성수.com(Punycode) 접속 시, HTTP일 경우 HTTPS로 강제 리디렉션
+RewriteCond %{HTTP_HOST} ^(www\.)?xn--hy1ba758arsf57dvrb\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://xn--hy1ba758arsf57dvrb.com/$1 [L,R=301]
+
+# /index/xxx/index.php → /index/xxx/ 로 리디렉션
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/index/([a-zA-Z0-9_-]+)/index\.php [NC]
+RewriteRule ^index/([a-zA-Z0-9_-]+)/index\.php$ /index/%1/ [R=301,L]
